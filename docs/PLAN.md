@@ -7,6 +7,10 @@ Zubda (زبدة) offers one course, **Investing Fundamentals** (six units, 39 le
 simulator that runs on the real clock (one real week = one simulated year). Light and dark themes, installable and
 offline. Optional accounts (Supabase) sync everything; without them the app is complete for guests.
 
+**The wallet and the simulator are hidden for now** (`SIMULATOR_ON`, `src/content/features.ts`; a build with
+`VITE_SIMULATOR=1` brings them back, practice lessons included). The app ships as lessons, streaks, badges and
+certificates. On a laptop, the sidebar lists every course, each opening to its units and lessons.
+
 ### Built
 - **The garden design** (`design/`): Welcome, Language, Daily goal; Learn (Up next, the path of units and lessons); card
   lessons with quick checks; Lesson complete; Me; Settings; certificates; the courses page.
@@ -29,6 +33,8 @@ offline. Optional accounts (Supabase) sync everything; without them the app is c
 - **Course book** (Investing; members download a PDF; `CLAUDE.md` "Course books"):
   - [x] The book build, PDF script, private storage and the download button; chapter 1 (How investing works)
   - [x] Chapters 2–6 (asset classes, diversification, valuation, retirement, the plan), English and Arabic
+  - [x] Worked examples in every chapter, a formulas appendix, the edition line (first edition: 51 pages in English, 47 in Arabic)
+  - [ ] A human review of the finance and the Arabic
   - [ ] Run `0004_books.sql`, build the PDFs and upload them (needs the Supabase service-role key, on the owner's machine)
 - **Laptop layout** (from 1024px; phones unchanged):
   - [x] The course sidebar: main pages and the course outline beside a wider page; the old `/course/:id` page removed
