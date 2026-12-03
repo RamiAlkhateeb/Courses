@@ -14,6 +14,7 @@ import { decisionTheory } from './courses/decision-theory'
 import { financialManagement } from './courses/financial-management'
 import { economics } from './courses/economics'
 import { dss } from './courses/dss'
+import { digitalMarketing } from './courses/digital-marketing'
 
 export interface NavItem {
   id: string
@@ -43,6 +44,9 @@ export interface Course {
   /** "Who it's for", one sentence on the course page header. */
   audience?: Localized
   groups: NavGroup[]
+  /** How its lessons read: `cards` (default), short cards one at a time; or `reading`, a longer lesson read as one page,
+   *  phone and laptop alike, its quick checks inline where the author put them (see `lessonsFor`). */
+  format?: 'cards' | 'reading'
   /** One dynamic import per module so each lands in its own chunk. A nav item without a loader
    *  shows a "soon" badge automatically. */
   loaders: Record<string, () => Promise<Module>>
@@ -53,6 +57,7 @@ export const courses: Course[] = [
   techInterview,
   dataAnalysis,
   investing,
+  digitalMarketing,
   personalFinance,
   accounting,
   costAccounting,
@@ -74,8 +79,10 @@ export const COMING_SOON_IDS = ['personal-finance', 'economics', 'entrepreneursh
 export const appCourses = courses.filter((c) => ENABLED_COURSE_IDS.includes(c.id))
 /** Hidden courses being written to the offered-course rules: the content tests check them like offered ones, and the
  *  dev server (never a production build) opens them by URL, e.g. /course/personal-finance/budgeting/learn/plan. */
-export const DRAFT_COURSE_IDS = ['personal-finance']
+export const DRAFT_COURSE_IDS = ['personal-finance', 'digital-marketing']
 export const draftCourses = courses.filter((c) => DRAFT_COURSE_IDS.includes(c.id))
+/** True for a course whose lessons read as one page (`format: 'reading'`). */
+export const isReading = (courseId: string) => courses.find((c) => c.id === courseId)?.format === 'reading'
 /** The courses the content tests hold to the offered-course rules. */
 export const checkedCourses = [...appCourses, ...draftCourses]
 /** The courses a page can open: the offered ones, plus drafts on the dev server only.

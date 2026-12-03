@@ -9,6 +9,11 @@ exports[`lesson ids > stay the same unless the change is deliberate 1`] = `
     "cash-flow",
     "connections",
   ],
+  "digital-marketing/revolution": [
+    "analog-digital",
+    "features",
+    "dominance",
+  ],
   "entrepreneurship/validation": [
     "problem",
     "interviews",

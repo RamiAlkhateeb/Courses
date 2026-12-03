@@ -1,5 +1,6 @@
 import type { Block, Localized, Question, Module } from '../content/types'
 import { SIMULATOR_ON } from '../content/features'
+import { isReading } from '../content/courses'
 import { activityIn } from './activities'
 import { blockWords, stripTags, toCards, wordCount } from './chunks'
 
@@ -31,6 +32,7 @@ export interface Lesson {
 /** Every lesson of a module, in reading order. Practice lessons (a section with a simulator task) are left out while
  *  the simulator is hidden (`SIMULATOR_ON`); `practice: true` keeps them, e.g. for the lesson-id snapshot. */
 export function lessonsFor(mod: Module, { practice = SIMULATOR_ON }: { practice?: boolean } = {}): Lesson[] {
+  if (isReading(mod.courseId)) return readingLessons(mod)
   const lessons: Lesson[] = []
   for (const section of mod.sections) {
     if (!practice && section.blocks.some((b) => b.type === 'practice')) continue
@@ -64,6 +66,39 @@ export function lessonsFor(mod: Module, { practice = SIMULATOR_ON }: { practice?
     }
   }
   return lessons
+}
+
+/**
+ * A reading course (`format: 'reading'`): one section is one longer lesson, read as one page. Its text runs until each
+ * quick check the author placed (`exercise` blocks), so a lesson is text, a check or two, more text, and so on. Nothing
+ * is merged, split or moved to the end, as the card rules do.
+ */
+function readingLessons(mod: Module): Lesson[] {
+  return mod.sections.map((section) => {
+    const steps: CardStep[] = []
+    let blocks: Block[] = []
+    const flush = () => {
+      if (!blocks.length) return
+      steps.push({
+        kind: 'content',
+        sectionId: section.id,
+        heading: steps.length ? undefined : { label: section.sectionLabel, html: section.headingHtml },
+        blocks,
+      })
+      blocks = []
+    }
+    for (const b of section.blocks) {
+      if (b.type !== 'exercise') {
+        if (b.type !== 'cardBreak') blocks.push(b)
+        continue
+      }
+      flush()
+      const question = mod.questions.find((q) => q.id === b.questionId)
+      if (question) steps.push({ kind: 'question', sectionId: section.id, question })
+    }
+    flush()
+    return { id: section.lessonIds?.[0] ?? section.id, sectionId: section.id, part: 1, parts: 1, title: section.navLabel, steps }
+  })
 }
 
 /** Progress key of a lesson (see `lessonsDone` in src/domain/progress.ts). */

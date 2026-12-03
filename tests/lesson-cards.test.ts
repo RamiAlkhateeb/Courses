@@ -9,7 +9,8 @@ import { lessonsFor } from '../src/domain/lessons'
 
 async function offeredModules() {
   const mods: Module[] = []
-  for (const course of checkedCourses) for (const load of Object.values(course.loaders)) mods.push(await load())
+  // Card rules only: a reading course's longer one-page lessons are checked in reading-lessons.test.ts
+  for (const course of checkedCourses) if (course.format !== 'reading') for (const load of Object.values(course.loaders)) mods.push(await load())
   return mods
 }
 
