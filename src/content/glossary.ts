@@ -150,6 +150,27 @@ export const GLOSSARY: GlossaryTerm[] = [
     def: L('When customers prefer a digital way of doing something over the analog way it replaces.', 'حين يفضّل العملاء الطريقة الرقمية لأداء شيء ما على الطريقة التناظرية التي تحلّ محلها.'),
   },
   {
+    id: 'affordability',
+    course: 'digital-marketing',
+    term: L('Affordability', 'انخفاض التكلفة'),
+    match: { en: ['affordability'], ar: ['انخفاض التكلفة'] },
+    def: L('Digital activities usually cost less than analog ones: less rent, stock and staff, and copies that are almost free.', 'الأنشطة الرقمية تكلّف عادةً أقل من التناظرية: إيجار ومخزون وموظفون أقل، ونسخ شبه مجانية.'),
+  },
+  {
+    id: 'tangibility',
+    course: 'digital-marketing',
+    term: L('Tangibility', 'الملموسية'),
+    match: { en: ['tangibility'], ar: ['الملموسية'] },
+    def: L('Physical things can be touched, smelled and tasted; digital ones reach mainly sight and sound.', 'الأشياء الملموسة يمكن لمسها وشمّها وتذوّقها، أما الرقمية فتخاطب البصر والسمع أساسًا.'),
+  },
+  {
+    id: 'excitability',
+    course: 'digital-marketing',
+    term: L('Excitability', 'الإثارة'),
+    match: { en: ['excitability'], ar: ['الإثارة'] },
+    def: L('The analog world’s power to thrill, like a live concert, which a screen and speaker can only partly match.', 'قدرة العالم التناظري على الإبهار، مثل حفل حي، وهي قدرة لا تجاريها الشاشة والسماعة إلا جزئيًا.'),
+  },
+  {
     id: 'conversability',
     course: 'digital-marketing',
     term: L('Conversability', 'قابلية الحوار'),
