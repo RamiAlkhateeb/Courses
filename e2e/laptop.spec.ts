@@ -49,7 +49,7 @@ test('each course in the sidebar opens and closes; coming-soon courses are liste
   await expect(outline(page).getByRole('region', { name: /How investing works/ })).toBeVisible()
   // The course dropdown is gone from the sidebar; other courses show as "Soon"
   await expect(page.locator('aside').getByRole('button', { name: 'Switch course' })).toHaveCount(0)
-  await expect(outline(page).getByText('Introduction to Economics')).toBeVisible()
+  await expect(outline(page).getByText('Accounting Essentials')).toBeVisible()
   await expect(outline(page).getByText('Soon').first()).toBeVisible()
 })
 

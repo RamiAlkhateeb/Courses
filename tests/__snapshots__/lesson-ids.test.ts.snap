@@ -29,6 +29,26 @@ exports[`lesson ids > stay the same unless the change is deliberate 1`] = `
     "features",
     "dominance",
   ],
+  "economics/causality": [
+    "experiment",
+    "models",
+    "counterfactual",
+    "policy-stops",
+    "ab-tests",
+  ],
+  "economics/costs": [
+    "concorde",
+    "marginal",
+    "shutdown",
+    "cost-stops",
+  ],
+  "economics/prices": [
+    "market",
+    "supply-demand",
+    "surplus-tax",
+    "ceilings-quotas",
+    "price-stops",
+  ],
   "entrepreneurship/validation": [
     "problem",
     "interviews",

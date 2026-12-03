@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210" font-family="Instrument Sans, Helvetica, Arial, sans-serif">
+  <!-- The simple job market: demand (indigo, falling) and supply (sky, rising) cross at a wage of 10 and 100 jobs. A wage
+       floor of 12 (dashed) meets demand at 80 jobs (blue point). Numbers only: the words are in the lesson. -->
+  <line x1="50" y1="180" x2="300" y2="180" stroke="#D0E7E6" stroke-width="2"/>
+  <line x1="50" y1="180" x2="50" y2="14" stroke="#D0E7E6" stroke-width="2"/>
+  <line x1="70" y1="30" x2="290" y2="160" stroke="#293681" stroke-width="5" stroke-linecap="round"/>
+  <line x1="70" y1="160" x2="290" y2="30" stroke="#95CCDD" stroke-width="5" stroke-linecap="round"/>
+  <line x1="50" y1="56" x2="300" y2="56" stroke="#4274D9" stroke-width="3" stroke-dasharray="7 6"/>
+  <line x1="180" y1="95" x2="180" y2="180" stroke="#5B678F" stroke-width="1.5" stroke-dasharray="3 4"/>
+  <line x1="114" y1="56" x2="114" y2="180" stroke="#5B678F" stroke-width="1.5" stroke-dasharray="3 4"/>
+  <circle cx="180" cy="95" r="7" fill="#FFFFFF" stroke="#293681" stroke-width="3"/>
+  <circle cx="114" cy="56" r="7" fill="#4274D9"/>
+  <g font-size="14" font-weight="600" fill="#5B678F" text-anchor="end">
+    <text x="44" y="61" fill="#3560C7" font-weight="700">12</text>
+    <text x="44" y="100">10</text>
+  </g>
+  <line x1="50" y1="95" x2="180" y2="95" stroke="#5B678F" stroke-width="1.5" stroke-dasharray="3 4"/>
+  <g font-size="14" font-weight="600" fill="#5B678F" text-anchor="middle">
+    <text x="114" y="200" fill="#3560C7" font-weight="700">80</text>
+    <text x="180" y="200">100</text>
+  </g>
+</svg>

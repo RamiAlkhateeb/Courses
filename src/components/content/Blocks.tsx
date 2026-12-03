@@ -13,7 +13,9 @@ import { TIP_POSES } from '../../domain/guide'
 import { markTerms } from '../../domain/glossary'
 import { GlossarySheet } from './GlossarySheet'
 import styles from './content.module.css'
-import { useState, type KeyboardEvent, type MouseEvent } from 'react'
+import { useMemo, useState, type KeyboardEvent, type MouseEvent } from 'react'
+import { useParams } from 'react-router-dom'
+import { GLOSSARY } from '../../content/glossary'
 
 /** The glossary term a click or Enter / Space landed on (terms are <dfn data-term> marked by `markTerms`). */
 function termAt(e: MouseEvent | KeyboardEvent): string | null {
@@ -26,8 +28,11 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
   const { t: tUi, i18n } = useTranslation()
   const [term, setTerm] = useState<string | null>(null)
   const lang = i18n.language === 'ar' ? 'ar' : 'en'
+  // A term of one course (`course`) is marked only in that course's pages; the route says which course is on screen
+  const { courseId } = useParams()
+  const glossary = useMemo(() => (courseId ? GLOSSARY.filter((g) => !g.course || g.course === courseId) : GLOSSARY), [courseId])
   const seen = new Set<string>() // each term is explained once per card, where it first appears
-  const html = (source: Localized) => safeHtml(markTerms(t(source), lang, seen))
+  const html = (source: Localized) => safeHtml(markTerms(t(source), lang, seen, glossary))
   const onClick = (e: MouseEvent) => {
     const id = termAt(e)
     if (id) setTerm(id)
