@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210" font-family="Instrument Sans, Helvetica, Arial, sans-serif">
+  <!-- Difference-in-differences with the lesson's illustrative numbers: the comparison state (sky) 23 to 22, the affected
+       state (indigo) 20 to 21, the counterfactual (dashed) 20 to 19; the gap at the end is +2. Numbers only. -->
+  <line x1="30" y1="185" x2="250" y2="185" stroke="#D0E7E6" stroke-width="2"/>
+  <polyline points="60,40 220,70" fill="none" stroke="#95CCDD" stroke-width="5" stroke-linecap="round"/>
+  <polyline points="60,130 220,100" fill="none" stroke="#293681" stroke-width="5" stroke-linecap="round"/>
+  <polyline points="60,130 220,160" fill="none" stroke="#293681" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round"/>
+  <circle cx="60" cy="40" r="6" fill="#95CCDD"/>
+  <circle cx="220" cy="70" r="6" fill="#95CCDD"/>
+  <circle cx="60" cy="130" r="6" fill="#293681"/>
+  <circle cx="220" cy="100" r="6" fill="#293681"/>
+  <circle cx="220" cy="160" r="6" fill="#FFFFFF" stroke="#293681" stroke-width="3"/>
+  <line x1="238" y1="104" x2="238" y2="156" stroke="#4274D9" stroke-width="3"/>
+  <line x1="232" y1="104" x2="244" y2="104" stroke="#4274D9" stroke-width="3"/>
+  <line x1="232" y1="156" x2="244" y2="156" stroke="#4274D9" stroke-width="3"/>
+  <text x="250" y="136" font-size="17" font-weight="700" fill="#3560C7">+2</text>
+  <g font-size="14" font-weight="600" fill="#5B678F">
+    <text x="22" y="45">23</text>
+    <text x="22" y="135">20</text>
+    <text x="196" y="66" text-anchor="end">22</text>
+    <text x="196" y="96" text-anchor="end">21</text>
+    <text x="196" y="174" text-anchor="end">19</text>
+  </g>
+</svg>
