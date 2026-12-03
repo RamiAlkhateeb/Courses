@@ -98,6 +98,7 @@ export const ar = {
   changeLater: "يمكنك تغيير هذا في أي وقت من الإعدادات.",
   check: "تحقّق من الإجابة",
   nextBtn: "التالي",
+  readOn: "تابع القراءة",
   spotOn: "أصبت!",
   lesson_progress: "تقدّم الدرس",
   fb_correct: "صحيح",

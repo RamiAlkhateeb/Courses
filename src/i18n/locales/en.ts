@@ -89,6 +89,7 @@ export const en = {
   changeLater: "You can change this any time in Settings.",
   check: "Check answer",
   nextBtn: "Next",
+  readOn: "Continue reading",
   spotOn: "Spot on!",
   lesson_progress: "Lesson progress",
   fb_correct: "Correct",

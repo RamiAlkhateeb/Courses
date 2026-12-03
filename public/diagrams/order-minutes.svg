@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210" font-family="Instrument Sans, Helvetica, Arial, sans-serif">
+  <!-- Minutes one cake order takes, illustrative: the customer 25 in person vs 3 online, the bakery 10 vs 1.
+       Numbers only: the title, caption and alt text are in the lesson, in the reader's language. -->
+  <line x1="12" y1="180" x2="308" y2="180" stroke="#D0E7E6" stroke-width="2"/>
+  <rect x="28" y="55" width="52" height="125" rx="10" fill="#293681"/>
+  <rect x="92" y="165" width="52" height="15" rx="6" fill="#4274D9"/>
+  <rect x="176" y="130" width="52" height="50" rx="10" fill="#293681"/>
+  <rect x="240" y="175" width="52" height="5" rx="2" fill="#4274D9"/>
+  <g font-size="17" font-weight="700" fill="#293681" text-anchor="middle">
+    <text x="54" y="45">25</text>
+    <text x="118" y="155">3</text>
+    <text x="202" y="120">10</text>
+    <text x="266" y="165">1</text>
+  </g>
+  <line x1="160" y1="40" x2="160" y2="180" stroke="#D0E7E6" stroke-width="2" stroke-dasharray="4 6"/>
+</svg>

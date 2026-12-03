@@ -3,7 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Blocks } from '../../components/content/Blocks'
 import contentStyles from '../../components/content/content.module.css'
-import { coursePath, getCourse } from '../../content/courses'
+import { coursePath, getCourse, isReading } from '../../content/courses'
 import { SIMULATOR_ON } from '../../content/features'
 import { safeHtml } from '../../components/content/safeHtml'
 import type { Module } from '../../content/types'
@@ -95,7 +95,9 @@ function CardRun({ mod, lesson }: { mod: Module; lesson: Lesson }) {
     return pays && run?.key === key && run.index < steps.length ? run : null
   })
   // On a laptop the lesson reads as one page: every step so far stays on screen, and plain reading runs on (readTo)
-  const wide = useWide()
+  // A reading course reads as one page on every screen; card courses do so on a laptop
+  const reading = isReading(mod.courseId)
+  const wide = useWide() || reading
   const [index, setIndex] = useState(() => (wide ? readTo(steps, resume?.index ?? 0) : (resume?.index ?? 0)))
   const resumedAnswer = resume?.answers[resume.index]
   const [selected, setSelected] = useState<number | null>(resumedAnswer?.settled ? resumedAnswer.selected : null)
@@ -296,7 +298,7 @@ function CardRun({ mod, lesson }: { mod: Module; lesson: Lesson }) {
               <Blocks blocks={s.blocks} />
             </ActivityDoneContext.Provider>
             {/* Whatever room is left under the step, the guide fills it (nothing when the step fills the screen). */}
-            {current && !task && !activityIn(s.blocks) && <SpaceGuide blocks={s.blocks} step={i} />}
+            {current && !reading && !task && !activityIn(s.blocks) && <SpaceGuide blocks={s.blocks} step={i} />}
           </div>
           {wide && task && <PracticeBlock task={task} />}
         </>
@@ -326,7 +328,7 @@ function CardRun({ mod, lesson }: { mod: Module; lesson: Lesson }) {
         <LessonTopBar quitTo={coursePath(mod.courseId)} done={index + (settled ? 1 : 0)} total={steps.length} onBack={index > 0 && !wide ? back : undefined} />
 
         {wide ? (
-          // A laptop: the lesson so far as one page, the current step last
+          // A laptop (or a reading course): the lesson so far as one page, the current step last
           steps.slice(0, index + 1).map((s, i) => (
             <section key={i} id={`step-${i}`} tabIndex={-1} className={styles.readStep} aria-current={i === index ? 'step' : undefined}>
               {stepView(s, i)}
@@ -350,7 +352,7 @@ function CardRun({ mod, lesson }: { mod: Module; lesson: Lesson }) {
                 <AnswerFeedback question={question} correct={isCorrect} pays={SIMULATOR_ON && pays && !!answers[index]?.first} firstTry={retry} rate={rate} combo={isCorrect && answers[index]?.first ? combo : 0} />
               )
             }
-            action={question ? (retry ? tUi('tryAgain') : continueLabel) : tUi('nextBtn')}
+            action={question ? (retry ? tUi('tryAgain') : continueLabel) : reading ? (isLast ? tUi('lessonFinish') : tUi('readOn')) : tUi('nextBtn')}
             disabled={blocked}
             onAction={retry ? tryAgain : advance}
             secondary={retry ? tUi('reread') : undefined}
