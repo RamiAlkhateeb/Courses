@@ -73,13 +73,13 @@ export const courses: Course[] = [
 ]
 
 /** The courses the app offers. The rest stay in the repo (content, tests) but are hidden until they come back. */
-export const ENABLED_COURSE_IDS = ['investing']
+export const ENABLED_COURSE_IDS = ['investing', 'digital-marketing']
 /** Hidden courses the courses page teases as "Coming soon" (a few, not the whole catalogue). */
 export const COMING_SOON_IDS = ['personal-finance', 'economics', 'entrepreneurship']
 export const appCourses = courses.filter((c) => ENABLED_COURSE_IDS.includes(c.id))
 /** Hidden courses being written to the offered-course rules: the content tests check them like offered ones, and the
  *  dev server (never a production build) opens them by URL, e.g. /course/personal-finance/budgeting/learn/plan. */
-export const DRAFT_COURSE_IDS = ['personal-finance', 'digital-marketing']
+export const DRAFT_COURSE_IDS = ['personal-finance']
 export const draftCourses = courses.filter((c) => DRAFT_COURSE_IDS.includes(c.id))
 /** True for a course whose lessons read as one page (`format: 'reading'`). */
 export const isReading = (courseId: string) => courses.find((c) => c.id === courseId)?.format === 'reading'

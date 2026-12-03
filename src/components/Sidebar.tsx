@@ -1,5 +1,5 @@
 // The laptop sidebar (≥1024px, `useWide`): the brand, the main pages, and every course: each offered course opens and
-// closes on its own to show its units and lessons marked done, next or locked, as on Learn (the active one starts open),
+// closes on its own to show its units and lessons marked done, next or locked, as on Learn (the course of the lesson on screen, else the active one, starts open),
 // then the coming-soon courses as plain rows. Loaded on its own, only on a wide window, so phones never
 // download it.
 import { useEffect, useState } from 'react'
@@ -67,7 +67,7 @@ export function Sidebar() {
         <h2 className={styles.coursesTitle}>{t('courses_title')}</h2>
         <ul className={styles.courses}>
           {appCourses.map((c) => (
-            <CourseItem key={c.id} courseId={c.id} active={c.id === activeId} here={here} />
+            <CourseItem key={c.id} courseId={c.id} active={c.id === activeId} shown={here ? c.id === here[1] : c.id === activeId} here={here} />
           ))}
           {soon.map((c) => (
             <li key={c.id} className={styles.soonRow}>
@@ -81,18 +81,19 @@ export function Sidebar() {
   )
 }
 
-/** One offered course: a row that opens and closes its outline, every unit with its lessons (the active course starts open). */
-function CourseItem({ courseId, active, here }: { courseId: string; active: boolean; here: Here }) {
+/** One offered course: a row that opens and closes its outline, every unit with its lessons (see `shown`). */
+function CourseItem({ courseId, active, shown, here }: { courseId: string; active: boolean; shown: boolean; here: Here }) {
   const { t } = useTranslation()
   const tc = useLocalized()
   const { course, chapters, next, totalLessons, doneLessons } = useTrail(courseId)
   const guest = useGuestLimited()
   const order = lessonOrder(chapters)
-  const [open, setOpen] = useState(active)
-  // Switching course (or opening one of its lessons) opens its outline
+  // `shown`: the course of the lesson on screen, or the active course when no lesson is open. It starts open, and
+  // switching course or opening one of its lessons (even by a link) opens it
+  const [open, setOpen] = useState(shown)
   useEffect(() => {
-    if (active) setOpen(true)
-  }, [active])
+    if (shown) setOpen(true)
+  }, [shown])
   const panel = `side-course-${course.id}`
 
   return (

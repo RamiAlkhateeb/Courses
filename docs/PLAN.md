@@ -3,7 +3,8 @@
 How the parts fit together: `docs/ARCHITECTURE.md`. The rules for every feature: `CLAUDE.md`.
 
 ## Where the app is (November 2026)
-Zubda (زبدة) offers one course, **Investing Fundamentals** (six units, 39 lessons, EN + AR), plus a play-money market
+Zubda (زبدة) offers two courses, **Investing Fundamentals** (six units, 39 lessons, EN + AR) and **Digital Marketing**
+(four units, 12 longer reading lessons, EN + AR), plus a play-money market
 simulator that runs on the real clock (one real week = one simulated year). Light and dark themes, installable and
 offline. Optional accounts (Supabase) sync everything; without them the app is complete for guests.
 
@@ -17,6 +18,9 @@ certificates. On a laptop, the sidebar lists every course, each opening to its u
 - **Lessons as a story**: every unit follows two fictional characters, Noor and Karim. Each lesson opens on a hook with
   something to do (a guess, a "what would you do?", a sort, or a myth or fact), has a picture, and ends with a key idea
   and at least two quick checks. Each unit ends with a practice lesson in the simulator.
+- **Reading lessons** (Digital Marketing, `format: 'reading'`): BA2-style stand-alone lessons of about ten minutes, one
+  page to scroll on any screen, with a few quick checks where a part ends; no guide or characters. Real companies plus
+  one running fictional business (Sunrise Bakery). The same ✓ marks, streaks, review, badges and certificates.
 - **The daily loop**: a daily goal that counts study time, three quests a day and a chest of play money, a streak with
   freezes and an evening at-risk card, a daily review spaced over 1–16 days, Next lesson from Lesson complete, resuming
   a lesson where it was left.

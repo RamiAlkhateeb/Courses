@@ -1,4 +1,4 @@
-// Money terms (Investing, Personal Finance) explained in one line, shown when a learner taps a term in a lesson (`markTerms` in
+// Course terms (Investing, Personal Finance, Digital Marketing) explained in one line, shown when a learner taps a term in a lesson (`markTerms` in
 // src/domain/glossary.ts finds them). `match` lists the forms as they appear in lesson text; longer forms first is not
 // needed (the matcher sorts them). Educational definitions only.
 import type { Localized } from './types'
@@ -10,6 +10,8 @@ export interface GlossaryTerm {
   term: Localized
   match: { en: string[]; ar: string[] }
   def: Localized
+  /** Set for a term that belongs to one course only (kept out of other courses' books) */
+  course?: string
 }
 
 export const GLOSSARY: GlossaryTerm[] = [
@@ -138,5 +140,41 @@ export const GLOSSARY: GlossaryTerm[] = [
     term: L('Risk tolerance', 'تحمّل المخاطر'),
     match: { en: ['risk tolerance'], ar: ['تحمّل المخاطر', 'تحمل المخاطر'] },
     def: L('How much ups and downs you can live with without selling in a panic.', 'مقدار الصعود والهبوط الذي تستطيع تقبّله دون أن تبيع في ذعر.'),
+  },
+  // Digital Marketing
+  {
+    id: 'digital-dominance',
+    course: 'digital-marketing',
+    term: L('Digital dominance', 'الهيمنة الرقمية'),
+    match: { en: ['digital dominance'], ar: ['الهيمنة الرقمية'] },
+    def: L('When customers prefer a digital way of doing something over the analog way it replaces.', 'حين يفضّل العملاء الطريقة الرقمية لأداء شيء ما على الطريقة التناظرية التي تحلّ محلها.'),
+  },
+  {
+    id: 'conversability',
+    course: 'digital-marketing',
+    term: L('Conversability', 'قابلية الحوار'),
+    match: { en: ['conversability'], ar: ['قابلية الحوار'] },
+    def: L('How easily a business and its customers, and customers among themselves, can talk to each other.', 'مدى سهولة تحاور المشروع وعملائه، وتحاور العملاء فيما بينهم.'),
+  },
+  {
+    id: 'trackability',
+    course: 'digital-marketing',
+    term: L('Trackability', 'قابلية التتبّع'),
+    match: { en: ['trackability'], ar: ['قابلية التتبّع'] },
+    def: L('Digital actions leave a record, so what people do and where things are can be measured.', 'تترك الأفعال الرقمية أثرًا، فيمكن قياس ما يفعله الناس وأين توجد الأشياء.'),
+  },
+  {
+    id: 'economies-of-scope',
+    course: 'digital-marketing',
+    term: L('Economies of scope', 'وفورات النطاق'),
+    match: { en: ['economies of scope'], ar: ['وفورات النطاق'] },
+    def: L('Value from variety: serving many different needs or tastes at little extra cost.', 'قيمة من التنوّع: خدمة احتياجات أو أذواق كثيرة مختلفة بتكلفة إضافية قليلة.'),
+  },
+  {
+    id: 'addition-by-subtraction',
+    course: 'digital-marketing',
+    term: L('Addition by subtraction', 'الإضافة بالحذف'),
+    match: { en: ['addition by subtraction'], ar: ['الإضافة بالحذف'] },
+    def: L('Making an offer better by removing a step, cost or feature customers do not value.', 'تحسين العرض بحذف خطوة أو تكلفة أو ميزة لا يقدّرها العملاء.'),
   },
 ]

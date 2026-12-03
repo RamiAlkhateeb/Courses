@@ -56,7 +56,7 @@ function BookView({ book }: { book: Book }) {
       live = false
     }
   }, [])
-  const terms = [...GLOSSARY].sort((a, b) => t(a.term).localeCompare(t(b.term)))
+  const terms = GLOSSARY.filter((x) => !x.course || x.course === book.courseId).sort((a, b) => t(a.term).localeCompare(t(b.term)))
 
   return (
     <div className={styles.book} data-theme="light" data-ready={ready || undefined}>

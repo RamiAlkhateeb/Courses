@@ -38,5 +38,6 @@ export const digitalMarketing: Course = {
     revolution: () => import('./revolution').then((m) => m.revolution),
     efficiency: () => import('./efficiency').then((m) => m.efficiency),
     democracy: () => import('./democracy').then((m) => m.democracy),
+    practice: () => import('./practice').then((m) => m.inPractice),
   },
 }
