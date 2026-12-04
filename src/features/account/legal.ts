@@ -137,6 +137,6 @@ export const LEGAL: Record<LegalPageId, LegalPage> = {
         p: L('Tell us on the project’s issue page:', 'أخبرنا في صفحة المشكلات الخاصة بالمشروع:'),
       },
     ],
-    link: 'https://github.com/RamiAlkhateeb/Courses/issues',
+    link: 'https://github.com/zubda101/zubda101.github.io/issues',
   },
 }
