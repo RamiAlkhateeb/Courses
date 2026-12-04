@@ -19,10 +19,20 @@ exports[`lesson ids > stay the same unless the change is deliberate 1`] = `
     "efficiency-ideas",
     "efficiency-tips",
   ],
+  "digital-marketing/physicality": [
+    "what-physicality",
+    "physicality-ideas",
+    "physicality-tips",
+  ],
   "digital-marketing/practice": [
     "tracker-case",
     "online-degrees",
     "your-plan",
+  ],
+  "digital-marketing/protection": [
+    "what-protection",
+    "protection-ideas",
+    "protection-tips",
   ],
   "digital-marketing/revolution": [
     "analog-digital",

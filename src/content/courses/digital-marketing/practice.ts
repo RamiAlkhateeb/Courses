@@ -48,8 +48,8 @@ const questions = [
 export const inPractice: Module = {
   id: W,
   courseId: 'digital-marketing',
-  order: 4,
-  cover: cover(L('Unit 4', 'الوحدة 4'), L('Digital marketing in practice', 'التسويق الرقمي في الواقع'), L('≈ 30 min', '≈ 30 دقيقة')),
+  order: 6,
+  cover: cover(L('Unit 6', 'الوحدة 6'), L('Digital marketing in practice', 'التسويق الرقمي في الواقع'), L('≈ 30 min', '≈ 30 دقيقة')),
   sections: [
     section({
       id: 'tracker-case',

@@ -198,6 +198,27 @@ export const GLOSSARY: GlossaryTerm[] = [
     match: { en: ['addition by subtraction'], ar: ['الإضافة بالحذف'] },
     def: L('Making an offer better by removing a step, cost or feature customers do not value.', 'تحسين العرض بحذف خطوة أو تكلفة أو ميزة لا يقدّرها العملاء.'),
   },
+  {
+    id: 'physicality',
+    course: 'digital-marketing',
+    term: L('Physicality', 'الطابع المادي'),
+    match: { en: ['physicality'], ar: ['الطابع المادي'] },
+    def: L('When people prefer the analog version because of its physical qualities: its shape, size or weight.', 'حين يفضّل الناس النسخة التناظرية بسبب صفاتها المادية: شكلها أو حجمها أو وزنها.'),
+  },
+  {
+    id: 'cross-selling',
+    course: 'digital-marketing',
+    term: L('Cross-selling', 'البيع المتقاطع'),
+    match: { en: ['cross-selling'], ar: ['البيع المتقاطع'] },
+    def: L('Offering people who came for one product another they were not looking for but may want.', 'أن تعرض على من جاء من أجل منتج منتجًا آخر لم يكن يبحث عنه لكنه قد يريده.'),
+  },
+  {
+    id: 'craftsmanship',
+    course: 'digital-marketing',
+    term: L('Craftsmanship', 'الحِرفية'),
+    match: { en: ['craftsmanship'], ar: ['الحِرفية'] },
+    def: L('The quality of design and work shown in something made by hand.', 'جودة التصميم والعمل الظاهرة في شيء صُنع باليد.'),
+  },
   // Economics for Decision Makers
   {
     id: 'exogenous',

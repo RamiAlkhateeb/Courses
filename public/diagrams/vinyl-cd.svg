@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 250" font-family="Instrument Sans, Helvetica, Arial, sans-serif">
+  <!-- Albums sold in the US in 2022, millions (RIAA year-end report, rounded): vinyl 41, CDs 33.
+       No words: a record (dark disc, label, grooves) under the vinyl bar, a disc with a hole under the CD bar.
+       Title, caption and alt are in the lesson. -->
+  <rect x="8" y="8" width="304" height="234" rx="18" fill="#FFFFFF" stroke="#D0E7E6" stroke-width="2"/>
+  <line x1="40" y1="182" x2="280" y2="182" stroke="#D0E7E6" stroke-width="2"/>
+  <!-- 3.2px per million -->
+  <rect x="70" y="51" width="64" height="131" rx="10" fill="#293681"/>
+  <rect x="186" y="76" width="64" height="106" rx="10" fill="#4274D9"/>
+  <g font-size="22" font-weight="700" text-anchor="middle">
+    <text x="102" y="41" fill="#293681">41</text>
+    <text x="218" y="66" fill="#2B5BB8">33</text>
+  </g>
+  <!-- A vinyl record -->
+  <circle cx="102" cy="212" r="20" fill="#293681"/>
+  <circle cx="102" cy="212" r="14" fill="none" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1"/>
+  <circle cx="102" cy="212" r="7" fill="#95CCDD"/>
+  <circle cx="102" cy="212" r="1.8" fill="#293681"/>
+  <!-- A CD -->
+  <circle cx="218" cy="212" r="16" fill="none" stroke="#4274D9" stroke-width="3"/>
+  <circle cx="218" cy="212" r="4" fill="none" stroke="#4274D9" stroke-width="2.5"/>
+  <path d="M207 204 A13 13 0 0 1 214 200" fill="none" stroke="#95CCDD" stroke-width="3" stroke-linecap="round"/>
+</svg>
