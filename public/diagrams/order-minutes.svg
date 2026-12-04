@@ -1,16 +1,55 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210" font-family="Instrument Sans, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 264" font-family="Instrument Sans, Helvetica, Arial, sans-serif">
   <!-- Minutes one cake order takes, illustrative: the customer 25 in person vs 3 online, the bakery 10 vs 1.
-       Numbers only: the title, caption and alt text are in the lesson, in the reader's language. -->
-  <line x1="12" y1="180" x2="308" y2="180" stroke="#D0E7E6" stroke-width="2"/>
-  <rect x="28" y="55" width="52" height="125" rx="10" fill="#293681"/>
-  <rect x="92" y="165" width="52" height="15" rx="6" fill="#4274D9"/>
-  <rect x="176" y="130" width="52" height="50" rx="10" fill="#293681"/>
-  <rect x="240" y="175" width="52" height="5" rx="2" fill="#4274D9"/>
-  <g font-size="17" font-weight="700" fill="#293681" text-anchor="middle">
-    <text x="54" y="45">25</text>
-    <text x="118" y="155">3</text>
-    <text x="202" y="120">10</text>
-    <text x="266" y="165">1</text>
+       No words: icons say who and how, in any reading direction. A person heads the customer's card, a chef's hat the
+       bakery's; under each bar a shop (in person, dark) or a globe (online, blue). Title, caption and alt are in the lesson. -->
+  <rect x="8" y="8" width="148" height="248" rx="18" fill="#FFFFFF" stroke="#D0E7E6" stroke-width="2"/>
+  <rect x="164" y="8" width="148" height="248" rx="18" fill="#FFFFFF" stroke="#D0E7E6" stroke-width="2"/>
+
+  <!-- The customer: a person -->
+  <g fill="#293681">
+    <circle cx="82" cy="27" r="8"/>
+    <path d="M66 52 Q66 38 82 38 Q98 38 98 52 Z"/>
   </g>
-  <line x1="160" y1="40" x2="160" y2="180" stroke="#D0E7E6" stroke-width="2" stroke-dasharray="4 6"/>
+  <!-- The bakery: a chef's hat -->
+  <g fill="#293681">
+    <circle cx="228" cy="29" r="8"/>
+    <circle cx="238" cy="24" r="9"/>
+    <circle cx="248" cy="29" r="8"/>
+    <rect x="228" y="29" width="20" height="23" rx="2"/>
+  </g>
+  <line x1="228" y1="44" x2="248" y2="44" stroke="#FFFFFF" stroke-width="2"/>
+
+  <!-- Baselines -->
+  <line x1="22" y1="212" x2="142" y2="212" stroke="#D0E7E6" stroke-width="2"/>
+  <line x1="178" y1="212" x2="298" y2="212" stroke="#D0E7E6" stroke-width="2"/>
+
+  <!-- Bars: 5.2px a minute (1 minute drawn at 6px so it stays visible) -->
+  <rect x="28" y="82" width="44" height="130" rx="8" fill="#293681"/>
+  <rect x="92" y="196" width="44" height="16" rx="5" fill="#4274D9"/>
+  <rect x="184" y="160" width="44" height="52" rx="8" fill="#293681"/>
+  <rect x="248" y="206" width="44" height="6" rx="3" fill="#4274D9"/>
+
+  <!-- Minutes -->
+  <g font-size="20" font-weight="700" text-anchor="middle">
+    <text x="50" y="74" fill="#293681">25</text>
+    <text x="114" y="188" fill="#2B5BB8">3</text>
+    <text x="206" y="152" fill="#293681">10</text>
+    <text x="270" y="198" fill="#2B5BB8">1</text>
+  </g>
+
+  <!-- In person: a shop (awning, front, door) -->
+  <g id="shop">
+    <path d="M38 224 H62 L65 231 H35 Z" fill="#293681"/>
+    <rect x="38" y="231" width="24" height="16" fill="none" stroke="#293681" stroke-width="2.5"/>
+    <rect x="46" y="237" width="8" height="10" fill="#293681"/>
+  </g>
+  <use href="#shop" x="156"/>
+
+  <!-- Online: a globe (the web) -->
+  <g id="web" fill="none" stroke="#4274D9" stroke-width="2.5">
+    <circle cx="114" cy="236" r="11.5"/>
+    <ellipse cx="114" cy="236" rx="5" ry="11.5"/>
+    <line x1="102.5" y1="236" x2="125.5" y2="236"/>
+  </g>
+  <use href="#web" x="156"/>
 </svg>

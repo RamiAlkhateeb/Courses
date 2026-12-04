@@ -88,10 +88,10 @@ export const efficiency: Module = {
           title: L('Minutes one cake order takes at Sunrise Bakery', 'الدقائق التي يستغرقها طلب كعكة واحد في مخبز الشروق'),
           src: '/diagrams/order-minutes.svg',
           alt: L(
-            'Bar chart in two pairs. The customer: 25 minutes in person, 3 minutes online. The bakery: 10 minutes in person, 1 minute online.',
-            'رسم بالأعمدة في زوجين. العميل: 25 دقيقة حضوريًا، و3 دقائق عبر الإنترنت. المخبز: 10 دقائق حضوريًا، ودقيقة واحدة عبر الإنترنت.',
+            'Bar chart in two cards. The customer (a person): 25 minutes ordering in person, 3 minutes online. The bakery (a chef’s hat): 10 minutes in person, 1 minute online.',
+            'رسم بالأعمدة في بطاقتين. العميل (شخص): 25 دقيقة للطلب حضوريًا، و3 دقائق عبر الإنترنت. المخبز (قبعة الطاهي): 10 دقائق حضوريًا، ودقيقة واحدة عبر الإنترنت.',
           ),
-          caption: L('Left pair: the customer. Right pair: the bakery. Dark bars: ordering in person; blue bars: ordering online. Illustrative figures.', 'الزوج الأيسر: العميل. الزوج الأيمن: المخبز. الأعمدة الداكنة: الطلب حضوريًا، والزرقاء: الطلب عبر الإنترنت. أرقام توضيحية.'),
+          caption: L('Person: the customer. Chef’s hat: the bakery. Dark bar over a shop: ordering in person; blue bar over a globe: ordering online. Illustrative figures.', 'الشخص: العميل. قبعة الطاهي: المخبز. العمود الداكن فوق المتجر: الطلب حضوريًا، والعمود الأزرق فوق الكرة الأرضية: الطلب عبر الإنترنت. أرقام توضيحية.'),
         }),
         box('example', L('Sunrise Bakery: where are the inputs?', 'مخبز الشروق: أين المدخلات؟'), L(
           `<p>To order a birthday cake today, a customer walks to the shop, waits behind the morning queue, describes the cake while someone writes it in the notebook, and often comes back to confirm. The bakery spends staff time at the counter and on the phone. A simple online order form with photos, sizes and a pick-up time cuts minutes on both sides. The cake itself, its taste and the pick-up in a warm shop stay exactly as they were.</p>`,
