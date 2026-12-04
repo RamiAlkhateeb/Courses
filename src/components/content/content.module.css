@@ -37,6 +37,19 @@
   font-weight: 700;
   margin: 28px 0 10px 0;
 }
+/* Running text is justified: every full line ends at the same edge (the last line stays at the start).
+   Hyphenation, by the page's lang, keeps English lines on a narrow phone from opening wide gaps. Short lines stay
+   at the start: the standfirst, and the prompts and options of activities and quick checks. */
+.content p,
+.content li {
+  text-align: justify;
+  hyphens: auto;
+}
+.content :global(.standfirst),
+.content :is(.activity, .exercise) :is(p, li) {
+  text-align: start;
+  hyphens: manual;
+}
 .content p {
   margin: 0 0 15px 0;
 }
